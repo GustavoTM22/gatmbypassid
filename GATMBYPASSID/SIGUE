@@ -1,0 +1,20 @@
+# SIGUE
+
+Known issues / deviations from the ideal contract (see also LIMITES.md):
+
+1. `GATMBYPASSID Apply` without `--dry-run` records snapshot actions; several layer actions
+   (registry writes, adapter re-binding, hostname rename) require an elevated session and are
+   reported as not applied otherwise.
+2. MAC rotation writes the driver class registry value `NetworkAddress` natively; the
+   adapter picks it up after a reboot on most drivers (no adapter re-bind is performed).
+3. Volume serial change is staged only (volumeid.exe not bundled).
+4. SMBIOS/firmware spoofing is registry-facing only; kernel-level spoofing is a plan.
+5. NetBIOS/ComputerName live change requires reboot (`SetComputerNameExW` + registry mirrors).
+6. Discovery is native Win32 (IP Helper, registry, `GetVolumeInformationW`, raw SMBIOS);
+   PowerShell remains only as a fallback for unusual systems, so the tray/status/harness paths
+   no longer depend on Windows PowerShell.
+7. DPAPI is used for the vault key when available; otherwise a weaker machine-derived fallback
+   key is used (documented in LIMITES.md).
+8. Double-clicking the exe requests UAC and starts the tray with an automatic identity
+   rotation; `--tray` is diagnostic only (no elevation, no changes). `capsule::rollback` now
+   deletes the written profile files/directories; `volumeid.exe` rollback remains manual.

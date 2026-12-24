@@ -1,0 +1,20 @@
+﻿[Version]
+Signature = 0x0002
+Class = DiskFilter
+ClassGuid = {d36c7f7a-1eb4-4f5c-9c0a-3f2d1a0b9c11}
+Provider = GBI
+ProviderGuid = {11111111-2222-3333-4444-555555555555}
+DriverVer = 1.0.0.0
+CatalogFile = gbi_spoof.cat
+
+[DestinationDirs]
+GDI\Engine\... 
+
+[Manufacturer]
+GBI
+
+[SourceDisksFiles]
+gbi_spoof.sys=drivers\GDI\Engine\gbi_spoof.sys
+
+[DestinationDirs]
+...
